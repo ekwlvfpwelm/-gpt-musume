@@ -1,6 +1,6 @@
 (()=> {
   const box=document.querySelector("#messages"),form=document.querySelector("#form"),input=document.querySelector("#input"),note=document.querySelector("#note"),key="gpt-musume-chat-v2";
-  const API_URL="在这里填写你的Cloudflare Worker网址/chat";
+  const API_URL="https://gpt-musume-ai.13277747944.workers.dev/chat";
   let history=[];
   try{history=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
   function save(){localStorage.setItem(key,JSON.stringify(history.slice(-40)))}
