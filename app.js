@@ -6,13 +6,13 @@
   function save(){localStorage.setItem(key,JSON.stringify(history.slice(-40)))}
   function add(role,text,saveIt=true){
     const el=document.createElement("div");el.className="msg "+(role==="user"?"user":"bot");
-    const b=document.createElement("b");b.textContent=role==="user"?"你":"GPT 娘";
+    const b=document.createElement("b");b.textContent=role==="user"?"你":"GPT";
     const p=document.createElement("p");p.textContent=text;el.append(b,p);box.append(el);box.scrollTop=box.scrollHeight;
     if(saveIt){history.push({role:role==="bot"?"assistant":role,content:text});history=history.slice(-40);save()}
   }
   history.forEach(m=>add(m.role==="assistant"?"bot":m.role,m.content||m.text||"",false));
   async function send(text){
-    add("user",text);input.value="";input.disabled=true;note.textContent="GPT 娘正在认真思考…";
+    add("user",text);input.value="";input.disabled=true;note.textContent="GPT正在认真思考…";
     const waiting=document.createElement("div");waiting.className="msg bot";waiting.textContent="正在想怎么回答你…";box.append(waiting);box.scrollTop=box.scrollHeight;
     try{
       if(API_URL.startsWith("在这里")) throw new Error("还差最后一步：先部署后端，并把 Worker 网址填入网页。");
